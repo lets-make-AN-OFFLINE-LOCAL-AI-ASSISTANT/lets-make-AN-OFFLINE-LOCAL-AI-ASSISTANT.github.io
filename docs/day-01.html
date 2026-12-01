@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 01 — Our first local chatbot · Local AI Assistant</title>
+<meta name="description" content="Lesson 01: load a 27-billion-parameter model on a CPU, send it a prompt, read the token speed. Setup, walkthrough, options and common failures.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="inner">
+    <a class="brand" href="index.html">Local AI Assistant</a>
+    <nav>
+      <a href="index.html">Lessons</a>
+      <a href="index.html#requirements">Setup</a>
+      <a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <p class="small muted"><a href="index.html">Lessons</a> / Lesson 01</p>
+
+  <h1>Lesson 01 — Our first local chatbot</h1>
+  <p class="lede">Run a 27-billion-parameter language model on the CPU, send it a prompt, and read the speed it reports. This is the base every later lesson builds on.</p>
+
+  <ul class="meta">
+    <li><b>Model</b> Ternary Bonsai 2.5 · 27B · Q2_0</li>
+    <li><b>Runtime</b> llama.cpp, CPU, 8 threads</li>
+    <li><b>Video</b> 2:58</li>
+    <li><b>Time</b> ~20 min, mostly the model download</li>
+  </ul>
+
+  <ul class="materials">
+    <li><a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-code.zip">ZIP · code (12 MB)</a></li>
+    <li><a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-complete.zip">ZIP · code + video (476 MB)</a></li>
+  </ul>
+
+  <h2>What you will learn</h2>
+  <ul>
+    <li>What the three parts are — the program, the engine in <code>bin\</code>, and the model file — and why they are separate.</li>
+    <li>How a chat program talks to <code>llama-server</code> over a local HTTP endpoint.</li>
+    <li>How a 27B model fits in 7.6 GB: ternary weights instead of 16-bit ones.</li>
+    <li>How to read the console output: threads, context window, tokens per second, and what each one changes.</li>
+  </ul>
+
+  <h2>Before you start</h2>
+  <ul>
+    <li><b>Windows x64 and Python 3.</b> <code>chat.py</code> uses the standard library only.</li>
+    <li><b>10 GB free RAM.</b> 7.6 GB of weights plus the KV cache; below that the engine fails to load.</li>
+    <li><b>~8 GB free disk</b> for the model, which sits next to <code>chat.py</code>.</li>
+    <li><b>The right quantisation.</b> Only <code>Q2_0</code> runs on stock llama.cpp. <code>PTQ1_0</code> and <code>PQ2_0</code> need PrismML's fork and will be rejected by this engine.</li>
+  </ul>
+
+  <h2>The three parts</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Part</th><th>Where</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>The program</td><td><code>chat.py</code>, 299 lines</td><td>Starts the engine, waits for it, sends your message to the HTTP endpoint, prints the reply as it streams</td></tr>
+        <tr><td>The engine</td><td><code>bin\</code>, 12 files · 28.8 MB</td><td>llama.cpp compiled for the CPU. <code>llama-server.exe</code> is a 10 KB stub; the work happens in <code>llama-server-impl.dll</code></td></tr>
+        <tr><td>The model</td><td><code>Ternary-Bonsai-2.5-27B-Q2_0.gguf</code> · ~7.6 GB</td><td>The weights — 27 billion ternary values packed with one FP16 scale per 128 weights</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">DLLs are resolved from the executable's own folder on Windows, which is why the engine and all of its DLLs stay together inside <code>bin\</code>; <code>chat.py</code> passes the absolute path and never changes directory.</p>
+
+  <h2>Watch the walkthrough</h2>
+  <div class="player">
+    <video controls preload="metadata" src="media/day-01.mp4">
+      Your browser cannot play this video. <a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-complete.zip">Download it with the ZIP.</a>
+    </video>
+  </div>
+  <p class="small muted">2:58. The recording is the real session: the folder, the script, the console, and the first answers — including the parts that went wrong.</p>
+
+  <h2>Run it</h2>
+  <ol>
+    <li>Unpack <code>day1-code.zip</code>, or clone the repository and open <code>day1\</code>.</li>
+    <li>Download the model from <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-gguf">huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-gguf</a> and put the <code>.gguf</code> next to <code>chat.py</code>.</li>
+    <li>Start it:</li>
+  </ol>
+  <pre><code>:: from inside day1\
+start.bat
+
+:: or, the same thing
+python chat.py</code></pre>
+  <p>You should see the banner the program prints before it talks to the engine:</p>
+  <pre><code>model  : Ternary-Bonsai-2.5-27B-Q2_0.gguf (7.7 GB)
+engine : llama-server.exe (CPU only, 8 threads, ctx 8192)
+mode   : instruct (thinking off)
+loading model...ready
+
+Bonsai 2.5 27B - local, offline, CPU. /reset /help /exit
+
+you&gt;</code></pre>
+  <p>Model load is about 5 seconds when the file is already in the OS cache, 20–60 seconds cold. After that, roughly 5 tokens per second — the console prints the exact figure after each answer.</p>
+
+  <h2>Options</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Option</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td><code>--think</code></td><td>Let the model reason before answering. Off by default — on a CPU the extra tokens are expensive.</td></tr>
+        <tr><td><code>--threads N</code></td><td>CPU threads. Default is half the logical cores, which is 8 on the machine in the video.</td></tr>
+        <tr><td><code>--ctx N</code></td><td>Context window in tokens. Default 8192.</td></tr>
+        <tr><td><code>--model x.gguf</code></td><td>Use a different model file.</td></tr>
+        <tr><td><code>--bin DIR</code></td><td>Use a different engine folder. Default <code>./bin</code>.</td></tr>
+        <tr><td><code>--url URL</code></td><td>Attach to a server you started yourself instead of launching one.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>If it goes wrong</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
+      <tbody>
+        <tr><td><code>could not find llama-server.exe in …\day1\bin</code></td><td>The engine zip is still zipped, or it was unpacked into <code>day1\</code> instead of <code>day1\bin\</code>.</td></tr>
+        <tr><td>Exit code <code>0xc0000135</code>, "DLL not found"</td><td>A DLL is missing. <code>mtmd.dll</code> and <code>libomp.dll</code> are the easy ones to lose.</td></tr>
+        <tr><td><code>no backends are loaded</code></td><td>No <code>ggml-cpu-*.dll</code>: the CPU kernel has to sit next to the executable.</td></tr>
+        <tr><td><code>unknown model architecture</code> / <code>unknown quant type</code></td><td>You downloaded <code>PTQ1_0</code> or <code>PQ2_0</code>. Those need PrismML's fork; this lesson uses <code>Q2_0</code>.</td></tr>
+        <tr><td>Loads, then outputs gibberish</td><td>llama.cpp older than b11556. Check with <code>bin\llama-server.exe --version</code>.</td></tr>
+        <tr><td>2–5 tokens per second</td><td>Expected: 27B parameters on a CPU. Keep <code>--think</code> off.</td></tr>
+        <tr><td>Stops during load</td><td>Not enough free RAM — the weights plus KV cache need about 10 GB.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted"><code>bin\server.log</code> holds the engine's own output from the last run; it is written on every start.</p>
+
+  <h2>Check yourself</h2>
+  <details>
+    <summary>Why is <code>llama-server.exe</code> only 10 KB when the engine is 28 MB?</summary>
+    <p>It is a thin launcher that forwards into <code>llama-server-impl.dll</code> (9.5 MB). The rest of the folder is shared libraries — model runner, tensor core, the CPU kernel, the OpenMP runtime.</p>
+  </details>
+  <details>
+    <summary>How does a 27-billion-parameter model fit in 7.6 GB?</summary>
+    <p>The weights are ternary: each one is −1, 0 or +1, with a single FP16 scale shared by every 128 weights. At full 16-bit precision the same model needs about 54 GB.</p>
+  </details>
+  <details>
+    <summary>What does the <code>(5.2 tok/s)</code> line tell you?</summary>
+    <p>How fast the CPU generated that answer. It is a property of this machine and this model size, not of the question — a longer answer takes proportionally longer.</p>
+  </details>
+  <details>
+    <summary>The model says it can translate and write code. Can this program do that work?</summary>
+    <p>It can produce the text of those tasks. It cannot act on anything: no memory between runs, no tools, no file access. That distance — describing a capability versus having it — is what lessons 02 onward close.</p>
+  </details>
+
+  <div class="lesson-nav">
+    <a href="index.html">← All lessons</a>
+    <span class="muted">Next: Lesson 02 — conversation history</span>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="inner">
+    <span>Local AI Assistant · tutorial series</span>
+    <span>Lesson 01 · Ternary Bonsai 2.5 · llama.cpp</span>
+  </div>
+</footer>
+
+</body>
+</html>

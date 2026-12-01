@@ -1,0 +1,11 @@
+# This repository is the website only (docs/).
+# Everything below is local working material for the lessons and the video,
+# kept out so a commit can never pull code or the 7.6 GB model into the site repo.
+
+day1/
+tools/
+dist/
+*.gguf
+*.zip
+.freebuff/
+full plan what we are making.md
