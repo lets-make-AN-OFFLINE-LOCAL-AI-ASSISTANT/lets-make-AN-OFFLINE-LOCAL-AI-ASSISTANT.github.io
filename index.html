@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local AI Assistant — tutorial series</title>
-<meta name="description" content="A step-by-step tutorial series that builds a local AI assistant on your own computer: one capability per lesson, with code, video walkthrough and notes.">
+<title>Local AI Assistant — a tutorial series</title>
+<meta name="description" content="A step-by-step tutorial series that builds an AI assistant running on your own computer: one capability per day, with code, video walkthrough and notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <header class="site">
   <div class="inner">
-    <a class="brand" href="index.html">Local AI Assistant</a>
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="1.6" y="1.6" width="12.8" height="12.8" rx="2.4" stroke="#fff" stroke-width="1.3"/><rect x="5.4" y="5.4" width="5.2" height="5.2" rx="1" fill="#fff"/></svg>
+      </span>
+      Local AI Assistant
+    </a>
     <nav>
       <a href="index.html" aria-current="page">Home</a>
       <a href="#days">Days</a>
@@ -24,35 +32,62 @@
 
 <main>
 
-  <h1>Local AI Assistant — a tutorial series</h1>
-  <p class="lede">Each day adds one capability to an assistant that runs on your own computer. You start with a plain local chatbot and end with something that can read and work with files. Every day ships the code it explains, a short video that runs it, and notes on what breaks.</p>
+  <section class="hero">
+    <span class="kicker">Local · offline · CPU only</span>
+    <h1>A local AI assistant, built one day at a time.</h1>
+    <p class="lede">Each day adds one capability to an assistant running on your own machine — no account, no API key, no cloud. You start with a plain local chatbot and end with something that reads and works with files. Every day ships the code it explains, a short film of it running, and notes on what breaks.</p>
+
+    <ul class="stats">
+      <li><span class="value">2:58</span><span class="label">Walkthrough</span></li>
+      <li><span class="value">27B</span><span class="label">Parameters on CPU</span></li>
+      <li><span class="value">0</span><span class="label">API keys</span></li>
+    </ul>
+  </section>
 
   <section id="days">
     <h2>Days</h2>
 
-    <div class="cards">
-      <a class="card" href="day-01.html">
-        <img src="assets/img/day-01.jpg" alt="A laptop showing a terminal chat beside a CPU chip" width="1392" height="752">
-        <div class="body">
-          <span class="day">Day 01</span>
-          <h3>Our first local chatbot</h3>
-          <p>A 27-billion-parameter model answering on the CPU — the folder, the script, the engine, and the console output explained.</p>
-        </div>
-      </a>
-    </div>
+    <ul class="cards">
+      <li>
+        <a class="card" href="day-01.html">
+          <div class="shot">
+            <img src="assets/img/day-01.jpg" alt="Illustration of a laptop showing a terminal conversation, wired to a CPU chip" width="1392" height="752">
+            <span class="tag">Day 01 · Live</span>
+          </div>
+          <div class="body">
+            <h3>Our first local chatbot</h3>
+            <p>A 27-billion-parameter model answering on the CPU: what the folder holds, what the script does line by line, and how to read the console.</p>
+            <span class="more">Read the day <span class="arrow">→</span></span>
+          </div>
+        </a>
+      </li>
 
-    <p class="small muted">Day 02 (conversation history), 03 (voice), 04 (folder access) and 05 (documents) are in production.</p>
+      <li>
+        <div class="card dim">
+          <div class="shot">
+            <img src="assets/img/day-01.jpg" alt="" width="1392" height="752" style="filter:grayscale(1) contrast(.9); opacity:.35;">
+            <span class="tag">Day 02 · In production</span>
+          </div>
+          <div class="body">
+            <h3>Conversation history</h3>
+            <p>Carry the messages between turns, so the assistant stops meeting you for the first time on every prompt.</p>
+            <span class="more">Not published yet</span>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <p class="small muted">Days 03 (voice), 04 (folder access) and 05 (documents) follow the same shape.</p>
   </section>
 
   <section id="how">
-    <h2>How to use a day</h2>
-    <ol>
-      <li><b>Read the day page first.</b> It states what you need, what each file is, and what the code does before you run anything.</li>
-      <li><b>Watch the walkthrough.</b> Two to three minutes, same steps in the same order as the page.</li>
-      <li><b>Run it yourself.</b> Every day folder is self-contained; the ZIP contains the exact files shown on screen.</li>
+    <h2>How to work through a day</h2>
+    <ol class="steps">
+      <li><b>Read the day page first.</b> It lists its sources, what every file in the folder is for, and what each function does — before you run anything.</li>
+      <li><b>Watch the walkthrough.</b> Two to three minutes, the same steps in the same order as the page.</li>
+      <li><b>Run it yourself.</b> Every day folder is self-contained; the ZIP holds the exact files shown on screen.</li>
       <li><b>When it fails, use the last table.</b> Each day ends with a symptom-to-cause list, so an error message leads somewhere instead of stopping you.</li>
     </ol>
-    <p class="small muted">No account, no API key, and no cloud service is involved at any point. The only download is the model file, once.</p>
   </section>
 
   <section id="requirements">
@@ -62,23 +97,23 @@
         <thead><tr><th>You need</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td><b>Windows 10 or 11, x64</b></td><td>The launcher is a <code>.bat</code> file and the engine is a Windows CPU build. The Python program itself is portable.</td></tr>
-          <tr><td><b>Python 3</b></td><td>Every program here uses the standard library only — nothing to <code>pip install</code>, no virtual environment needed.</td></tr>
-          <tr><td><b>10 GB free RAM</b></td><td>The model is 7.6 GB of weights plus a KV cache. Below that it does not load.</td></tr>
-          <tr><td><b>~8 GB free disk</b></td><td>One model file, about 7.6 GB, kept next to the code.</td></tr>
-          <tr><td><b>A llama.cpp CPU build, b11556 or newer</b></td><td>Supplied in each day's <code>bin/</code> folder (b12843). Only needed if you rebuild a folder from scratch.</td></tr>
+          <tr><td><b>Python 3</b></td><td>Every program here uses the standard library only — nothing to <code>pip install</code>, no virtual environment.</td></tr>
+          <tr><td><b>10 GB free RAM</b></td><td>7.67 GB of weights plus a KV cache. Below that the engine does not load.</td></tr>
+          <tr><td><b>~8 GB free disk</b></td><td>One model file, kept next to the code.</td></tr>
+          <tr><td><b>llama.cpp CPU build, b11556+</b></td><td>Supplied in each day's <code>bin\</code> folder (b12843 here). Only needed if you rebuild a folder from scratch.</td></tr>
           <tr><td><b>One download</b></td><td>The model comes from Hugging Face. After that the assistant runs offline.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small muted">Assumed knowledge: reading a short Python script and running a command in a folder. No machine-learning background is needed — the days explain the terms as they appear.</p>
+    <p class="small muted">Assumed knowledge: reading a short Python script and running a command in a folder. No machine-learning background — the days explain the terms as they appear.</p>
   </section>
 
   <section>
     <h2>Conventions used in every day</h2>
     <ul>
       <li>Paths are Windows paths, relative to that day's folder — <code>python chat.py</code> is run inside <code>day1\</code>.</li>
-      <li>Command output is quoted exactly as the console prints it, so you can compare character by character.</li>
-      <li>Anything the day has not yet proven is named as such: if the program cannot do something, the page says so instead of implying it can.</li>
+      <li>Console output is quoted exactly as printed, so you can compare character by character.</li>
+      <li>Anything a day has not proven is named as such: if the program cannot do something, the page says so instead of implying it can.</li>
     </ul>
   </section>
 
@@ -86,8 +121,19 @@
 
 <footer class="site">
   <div class="inner">
-    <span>Local AI Assistant · tutorial series</span>
-    <span>Ternary Bonsai 2.5 · llama.cpp · CPU only</span>
+    <div class="about">
+      <div class="markline">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="1.6" y="1.6" width="12.8" height="12.8" rx="2.4" stroke="#c3d0ea" stroke-width="1.3"/><rect x="5.4" y="5.4" width="5.2" height="5.2" rx="1" fill="#c3d0ea"/></svg>
+        </span>
+        Local AI Assistant
+      </div>
+      A tutorial series for running AI on hardware you already own. Written alongside the code, not after it.
+    </div>
+    <div class="colophon">
+      Ternary Bonsai 2.5 · llama.cpp<br>
+      CPU only · 8 threads · 5.2 tok/s
+    </div>
   </div>
 </footer>
 
