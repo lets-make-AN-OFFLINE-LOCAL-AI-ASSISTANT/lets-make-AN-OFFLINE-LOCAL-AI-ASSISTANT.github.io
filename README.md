@@ -12,7 +12,7 @@ assistant code, no engine, no model file.
 |---|---|
 | `index.html` | Home — one card per day with its cover image, plus setup and how to work through a day |
 | `day-01.html` | Day 01 — a 27B model answering on the CPU: sources, every file in the folder, every function, walkthrough, options, failure table, self-check |
-| `assets/style.css` | The whole stylesheet: white, one blue, system fonts |
+| `assets/style.css` | The whole stylesheet: white, one blue accent, Bricolage Grotesque + Figtree |
 | `assets/img/day-01.jpg` | Cover image on the Day 01 card |
 | `media/day-01.mp4` | The 2:58 walkthrough embedded in Day 01 |
 

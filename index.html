@@ -7,77 +7,91 @@
 <meta name="description" content="A step-by-step tutorial series that builds an AI assistant running on your own computer: one capability per day, with code, video walkthrough and notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<header class="site">
-  <div class="inner">
-    <a class="brand" href="index.html">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 16 16" fill="none"><rect x="1.6" y="1.6" width="12.8" height="12.8" rx="2.4" stroke="#fff" stroke-width="1.3"/><rect x="5.4" y="5.4" width="5.2" height="5.2" rx="1" fill="#fff"/></svg>
-      </span>
-      Local AI Assistant
-    </a>
-    <nav>
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="#days">Days</a>
-      <a href="#requirements">Setup</a>
-      <a href="#how">How to use</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Local AI Assistant, day by day</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">The path</a>
+      <a href="#start">Start here</a>
+      <a href="day-01.html">Day 01</a>
       <a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT">Source</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main class="wrap">
 
   <section class="hero">
-    <span class="kicker">Local · offline · CPU only</span>
-    <h1>A local AI assistant, built one day at a time.</h1>
-    <p class="lede">Each day adds one capability to an assistant running on your own machine — no account, no API key, no cloud. You start with a plain local chatbot and end with something that reads and works with files. Every day ships the code it explains, a short film of it running, and notes on what breaks.</p>
-
-    <ul class="stats">
-      <li><span class="value">2:58</span><span class="label">Walkthrough</span></li>
-      <li><span class="value">27B</span><span class="label">Parameters on CPU</span></li>
-      <li><span class="value">0</span><span class="label">API keys</span></li>
+    <h1>Follow along as a local AI assistant gets built, one capability at a time.</h1>
+    <p>We start with a plain chatbot on our own computer and add one thing each day: memory, voice, files, tools, planning. Every day has a plan, a build video, working code you can download, and an honest note on what failed.</p>
+    <p><a class="btn" href="#start">Start here</a></p>
+    <h3>What the assistant can do today</h3>
+    <ul class="meter">
+      <li class="on">✓ Chat</li>
+      <li>Memory</li>
+      <li>Voice</li>
+      <li>Folders</li>
+      <li>Documents</li>
+      <li>Search &amp; files</li>
+      <li>Tools</li>
+      <li>Planning</li>
+      <li>Multi-step</li>
+      <li>Recovery</li>
+      <li>Desktop app</li>
     </ul>
   </section>
 
-  <section id="days">
-    <h2>Days</h2>
+  <section aria-label="The path" class="path">
+    <div class="stage">Stage 1 · Basic local chatbot</div>
+    <div class="node done">
+      <a class="card" href="day-01.html">
+        <span class="day">Day 01</span>
+        <span class="ttl">Our first local chatbot<small>A 27-billion-parameter model answering on the CPU, in a folder you can read end to end.</small></span>
+        <span class="tag">1 file guide</span>
+        <span class="tag done">Done</span>
+      </a>
+    </div>
 
-    <ul class="cards">
-      <li>
-        <a class="card" href="day-01.html">
-          <div class="shot">
-            <img src="assets/img/day-01.jpg" alt="Illustration of a laptop showing a terminal conversation, wired to a CPU chip" width="1392" height="752">
-            <span class="tag">Day 01 · Live</span>
-          </div>
-          <div class="body">
-            <h3>Our first local chatbot</h3>
-            <p>A 27-billion-parameter model answering on the CPU: what the folder holds, what the script does line by line, and how to read the console.</p>
-            <span class="more">Read the day <span class="arrow">→</span></span>
-          </div>
-        </a>
-      </li>
+    <div class="stage">Stage 2 · Conversation history and memory</div>
+    <div class="node">
+      <div class="card">
+        <span class="day">Day 02</span>
+        <span class="ttl">Adding conversation history<small>Carry the messages between turns, so the assistant stops meeting you for the first time on every prompt.</small></span>
+        <span class="tag">Planned</span>
+      </div>
+    </div>
 
-      <li>
-        <div class="card dim">
-          <div class="shot">
-            <img src="assets/img/day-01.jpg" alt="" width="1392" height="752" style="filter:grayscale(1) contrast(.9); opacity:.35;">
-            <span class="tag">Day 02 · In production</span>
-          </div>
-          <div class="body">
-            <h3>Conversation history</h3>
-            <p>Carry the messages between turns, so the assistant stops meeting you for the first time on every prompt.</p>
-            <span class="more">Not published yet</span>
-          </div>
-        </div>
-      </li>
-    </ul>
+    <p class="small muted" style="margin-top:18px">Days 03 (voice), 04 (folder access) and 05 (documents) follow the same shape.</p>
+  </section>
 
-    <p class="small muted">Days 03 (voice), 04 (folder access) and 05 (documents) follow the same shape.</p>
+  <section id="start">
+    <div class="sec">
+      <h3>What we are building</h3>
+      <p>A personal assistant that runs on your computer using open-weight models, starting with Bonsai 2.5. It should understand a request, plan the steps, use tools, check its own work, and report back. The finished product is not the main point. Learning how each piece works is.</p>
+    </div>
+    <div class="sec">
+      <h3>How to follow</h3>
+      <ol class="steps">
+        <li>Open the path and pick the next day.</li>
+        <li>Watch the planning Reel, then the build and test video.</li>
+        <li>Download that day's zip from the code repository and run it.</li>
+        <li>Compare your result with the "expected result" on the day page.</li>
+        <li>Mark the day finished. Your progress stays in this browser.</li>
+      </ol>
+    </div>
+    <div class="sec">
+      <h3>What you need</h3>
+      <div class="empty">Add your minimum PC specs, Python version and install steps here once Day 01 is tested.</div>
+    </div>
+    <div class="sec">
+      <h3>The rules we follow</h3>
+      <p>We show failures as well as successes. We never call something released before it is published and checked. The roadmap is a direction, not a promise.</p>
+    </div>
   </section>
 
   <section id="how">
@@ -119,21 +133,10 @@
 
 </main>
 
-<footer class="site">
-  <div class="inner">
-    <div class="about">
-      <div class="markline">
-        <span class="mark" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none"><rect x="1.6" y="1.6" width="12.8" height="12.8" rx="2.4" stroke="#c3d0ea" stroke-width="1.3"/><rect x="5.4" y="5.4" width="5.2" height="5.2" rx="1" fill="#c3d0ea"/></svg>
-        </span>
-        Local AI Assistant
-      </div>
-      A tutorial series for running AI on hardware you already own. Written alongside the code, not after it.
-    </div>
-    <div class="colophon">
-      Ternary Bonsai 2.5 · llama.cpp<br>
-      CPU only · 8 threads · 5.2 tok/s
-    </div>
+<footer>
+  <div class="wrap">
+    <p style="margin:0">A tutorial series for running AI on hardware you already own. Written alongside the code, not after it.</p>
+    <p class="small muted" style="margin:.5em 0 0">Ternary Bonsai 2.5 · llama.cpp · CPU only · 8 threads · 5.2 tok/s</p>
   </div>
 </footer>
 
