@@ -1,7 +1,7 @@
 # Local AI Assistant — website
 
 The website for a tutorial series that builds a local AI assistant on your own computer, one
-capability per lesson.
+capability per day.
 
 This repository holds **only the site**: two pages, one stylesheet, and the lesson video. No
 assistant code, no engine, no model file.
@@ -10,10 +10,11 @@ assistant code, no engine, no model file.
 
 | File | What it is |
 |---|---|
-| `index.html` | Lesson list, how to work through a lesson, what to have ready before starting |
-| `day-01.html` | Lesson 01 — a 27B model answering on the CPU: objectives, setup, walkthrough, options, failure table, self-check |
+| `index.html` | Home — one card per day with its cover image, plus setup and how to work through a day |
+| `day-01.html` | Day 01 — a 27B model answering on the CPU: sources, every file in the folder, every function, walkthrough, options, failure table, self-check |
 | `assets/style.css` | The whole stylesheet: white, one blue, system fonts |
-| `media/day-01.mp4` | The 2:58 walkthrough embedded in Lesson 01 |
+| `assets/img/day-01.jpg` | Cover image on the Day 01 card |
+| `media/day-01.mp4` | The 2:58 walkthrough embedded in Day 01 |
 
 ## Publishing
 

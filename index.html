@@ -13,7 +13,8 @@
   <div class="inner">
     <a class="brand" href="index.html">Local AI Assistant</a>
     <nav>
-      <a href="index.html" aria-current="page">Lessons</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="#days">Days</a>
       <a href="#requirements">Setup</a>
       <a href="#how">How to use</a>
       <a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT">Source</a>
@@ -24,15 +25,32 @@
 <main>
 
   <h1>Local AI Assistant — a tutorial series</h1>
-  <p class="lede">Each lesson adds one capability to an AI assistant that runs on your own computer. You start with a plain local chatbot and finish with something that can read and work with files. Every lesson ships the code it explains, a short video that runs it, and notes on what breaks.</p>
+  <p class="lede">Each day adds one capability to an assistant that runs on your own computer. You start with a plain local chatbot and end with something that can read and work with files. Every day ships the code it explains, a short video that runs it, and notes on what breaks.</p>
+
+  <section id="days">
+    <h2>Days</h2>
+
+    <div class="cards">
+      <a class="card" href="day-01.html">
+        <img src="assets/img/day-01.jpg" alt="A laptop showing a terminal chat beside a CPU chip" width="1392" height="752">
+        <div class="body">
+          <span class="day">Day 01</span>
+          <h3>Our first local chatbot</h3>
+          <p>A 27-billion-parameter model answering on the CPU — the folder, the script, the engine, and the console output explained.</p>
+        </div>
+      </a>
+    </div>
+
+    <p class="small muted">Day 02 (conversation history), 03 (voice), 04 (folder access) and 05 (documents) are in production.</p>
+  </section>
 
   <section id="how">
-    <h2>How to use a lesson</h2>
+    <h2>How to use a day</h2>
     <ol>
-      <li><b>Read the lesson page first.</b> It states what you need, what you will see, and what the code does before you run anything.</li>
+      <li><b>Read the day page first.</b> It states what you need, what each file is, and what the code does before you run anything.</li>
       <li><b>Watch the walkthrough.</b> Two to three minutes, same steps in the same order as the page.</li>
-      <li><b>Run it yourself.</b> Every lesson folder is self-contained; the ZIP contains the exact files shown on screen.</li>
-      <li><b>When it fails, use the last table.</b> Each lesson ends with a symptom-to-cause list, so an error message leads somewhere instead of stopping you.</li>
+      <li><b>Run it yourself.</b> Every day folder is self-contained; the ZIP contains the exact files shown on screen.</li>
+      <li><b>When it fails, use the last table.</b> Each day ends with a symptom-to-cause list, so an error message leads somewhere instead of stopping you.</li>
     </ol>
     <p class="small muted">No account, no API key, and no cloud service is involved at any point. The only download is the model file, once.</p>
   </section>
@@ -47,66 +65,20 @@
           <tr><td><b>Python 3</b></td><td>Every program here uses the standard library only — nothing to <code>pip install</code>, no virtual environment needed.</td></tr>
           <tr><td><b>10 GB free RAM</b></td><td>The model is 7.6 GB of weights plus a KV cache. Below that it does not load.</td></tr>
           <tr><td><b>~8 GB free disk</b></td><td>One model file, about 7.6 GB, kept next to the code.</td></tr>
-          <tr><td><b>A llama.cpp CPU build, b11556 or newer</b></td><td>Supplied in each lesson's <code>bin/</code> folder (b12843). Only needed if you rebuild a folder from scratch.</td></tr>
+          <tr><td><b>A llama.cpp CPU build, b11556 or newer</b></td><td>Supplied in each day's <code>bin/</code> folder (b12843). Only needed if you rebuild a folder from scratch.</td></tr>
           <tr><td><b>One download</b></td><td>The model comes from Hugging Face. After that the assistant runs offline.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small muted">Assumed knowledge: reading a short Python script and running a command in a folder. No machine-learning background is needed — the lessons explain the terms as they appear.</p>
-  </section>
-
-  <section id="lessons">
-    <h2>Lessons</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Lesson</th><th>Topic</th><th>What you learn</th><th>Materials</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>01</b></td>
-            <td><b>Our first local chatbot</b></td>
-            <td>Load a 27-billion-parameter model on the CPU, send it a prompt, and read the token speed the console reports.</td>
-            <td>
-              <a href="day-01.html">Lesson</a> ·
-              <a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-code.zip">ZIP 12 MB</a>
-            </td>
-          </tr>
-          <tr>
-            <td>02</td>
-            <td>Conversation history</td>
-            <td>Keep the messages between turns so the assistant stops meeting you for the first time on every prompt.</td>
-            <td class="muted">planned</td>
-          </tr>
-          <tr>
-            <td>03</td>
-            <td>Voice</td>
-            <td>Speak the answers aloud with speech generated on the same machine.</td>
-            <td class="muted">planned</td>
-          </tr>
-          <tr>
-            <td>04</td>
-            <td>Access to a folder</td>
-            <td>Give the assistant a directory it may read, and see why reading comes before writing.</td>
-            <td class="muted">planned</td>
-          </tr>
-          <tr>
-            <td>05</td>
-            <td>Reading documents</td>
-            <td>Pull text out of real files and answer questions about them locally.</td>
-            <td class="muted">planned</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <p class="small muted">Assumed knowledge: reading a short Python script and running a command in a folder. No machine-learning background is needed — the days explain the terms as they appear.</p>
   </section>
 
   <section>
-    <h2>Conventions used in every lesson</h2>
+    <h2>Conventions used in every day</h2>
     <ul>
-      <li>Paths are Windows paths, relative to that lesson's folder — <code>python chat.py</code> is run inside <code>day1\</code>.</li>
+      <li>Paths are Windows paths, relative to that day's folder — <code>python chat.py</code> is run inside <code>day1\</code>.</li>
       <li>Command output is quoted exactly as the console prints it, so you can compare character by character.</li>
-      <li>Anything the lesson has not yet proven is named as such: if the program cannot do something, the page says so instead of implying it can.</li>
+      <li>Anything the day has not yet proven is named as such: if the program cannot do something, the page says so instead of implying it can.</li>
     </ul>
   </section>
 

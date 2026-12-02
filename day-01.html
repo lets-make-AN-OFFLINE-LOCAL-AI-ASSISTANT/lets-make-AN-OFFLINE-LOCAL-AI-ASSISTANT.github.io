@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesson 01 — Our first local chatbot · Local AI Assistant</title>
-<meta name="description" content="Lesson 01: load a 27-billion-parameter model on a CPU, send it a prompt, read the token speed. Setup, walkthrough, options and common failures.">
+<title>Day 01 — Our first local chatbot · Local AI Assistant</title>
+<meta name="description" content="Day 01: load a 27-billion-parameter model on a CPU, send it a prompt, read the token speed. Every file and every function in the folder, with sources.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -13,8 +13,10 @@
   <div class="inner">
     <a class="brand" href="index.html">Local AI Assistant</a>
     <nav>
-      <a href="index.html">Lessons</a>
-      <a href="index.html#requirements">Setup</a>
+      <a href="index.html">Home</a>
+      <a href="#sources">Sources</a>
+      <a href="#files">Files</a>
+      <a href="#functions">Functions</a>
       <a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT">Source</a>
     </nav>
   </div>
@@ -22,10 +24,10 @@
 
 <main>
 
-  <p class="small muted"><a href="index.html">Lessons</a> / Lesson 01</p>
+  <p class="small muted"><a href="index.html">Home</a> / Day 01</p>
 
-  <h1>Lesson 01 — Our first local chatbot</h1>
-  <p class="lede">Run a 27-billion-parameter language model on the CPU, send it a prompt, and read the speed it reports. This is the base every later lesson builds on.</p>
+  <h1>Day 01 — Our first local chatbot</h1>
+  <p class="lede">Run a 27-billion-parameter language model on the CPU, send it a prompt, and read the speed it reports. This is the base every later day builds on.</p>
 
   <ul class="meta">
     <li><b>Model</b> Ternary Bonsai 2.5 · 27B · Q2_0</li>
@@ -34,26 +36,40 @@
     <li><b>Time</b> ~20 min, mostly the model download</li>
   </ul>
 
-  <ul class="materials">
-    <li><a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-code.zip">ZIP · code (12 MB)</a></li>
-    <li><a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-complete.zip">ZIP · code + video (476 MB)</a></li>
-  </ul>
+  <section id="sources">
+    <h2>Sources</h2>
+    <p>Everything this day relies on, and what each one is used for:</p>
+    <ul class="sources">
+      <li>
+        <b><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-gguf">Ternary Bonsai 2.5 27B — GGUF on Hugging Face</a></b>
+        <span class="why">The model itself. This day uses the <code>Q2_0</code> packing, about 7.6 GB — the only one stock llama.cpp accepts.</span>
+      </li>
+      <li>
+        <b><a href="https://docs.prismml.com/models/bonsai-2-5-27b">Bonsai 2.5 model documentation</a></b>
+        <span class="why">Where the sampling values come from: temperature 0.7, top-p 0.80, top-k 20, min-p 0, presence penalty 1.5 for instruct mode; a looser set for thinking mode.</span>
+      </li>
+      <li>
+        <b><a href="https://github.com/ggml-org/llama.cpp/releases">llama.cpp releases (ggml-org)</a></b>
+        <span class="why">The engine: <code>llama-bXXXXX-bin-win-cpu-x64.zip</code>, build b11556 or newer. This folder ships b12843.</span>
+      </li>
+      <li>
+        <b><a href="https://github.com/ggml-org/llama.cpp">llama.cpp source</a></b>
+        <span class="why">What <code>llama-server</code> is, and what its <code>/health</code> and <code>/v1/chat/completions</code> endpoints do.</span>
+      </li>
+      <li>
+        <b><a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-code.zip">The day folder as a ZIP</a></b>
+        <span class="why">The exact files this page describes — <code>chat.py</code>, <code>start.bat</code>, <code>bin\</code>, notes. The model is downloaded separately.</span>
+      </li>
+    </ul>
+  </section>
 
-  <h2>What you will learn</h2>
-  <ul>
-    <li>What the three parts are — the program, the engine in <code>bin\</code>, and the model file — and why they are separate.</li>
-    <li>How a chat program talks to <code>llama-server</code> over a local HTTP endpoint.</li>
-    <li>How a 27B model fits in 7.6 GB: ternary weights instead of 16-bit ones.</li>
-    <li>How to read the console output: threads, context window, tokens per second, and what each one changes.</li>
-  </ul>
-
-  <h2>Before you start</h2>
-  <ul>
-    <li><b>Windows x64 and Python 3.</b> <code>chat.py</code> uses the standard library only.</li>
-    <li><b>10 GB free RAM.</b> 7.6 GB of weights plus the KV cache; below that the engine fails to load.</li>
-    <li><b>~8 GB free disk</b> for the model, which sits next to <code>chat.py</code>.</li>
-    <li><b>The right quantisation.</b> Only <code>Q2_0</code> runs on stock llama.cpp. <code>PTQ1_0</code> and <code>PQ2_0</code> need PrismML's fork and will be rejected by this engine.</li>
-  </ul>
+  <h2>Watch the walkthrough</h2>
+  <div class="player">
+    <video controls preload="metadata" src="media/day-01.mp4">
+      Your browser cannot play this video. <a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-complete.zip">Download it with the ZIP.</a>
+    </video>
+  </div>
+  <p class="small muted">2:58. The recording is the real session: the folder, the script, the console, and the first answers — including the part that went wrong.</p>
 
   <h2>The three parts</h2>
   <div class="table-wrap">
@@ -68,13 +84,131 @@
   </div>
   <p class="small muted">DLLs are resolved from the executable's own folder on Windows, which is why the engine and all of its DLLs stay together inside <code>bin\</code>; <code>chat.py</code> passes the absolute path and never changes directory.</p>
 
-  <h2>Watch the walkthrough</h2>
-  <div class="player">
-    <video controls preload="metadata" src="media/day-01.mp4">
-      Your browser cannot play this video. <a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-complete.zip">Download it with the ZIP.</a>
-    </video>
-  </div>
-  <p class="small muted">2:58. The recording is the real session: the folder, the script, the console, and the first answers — including the parts that went wrong.</p>
+  <section id="files">
+    <h2>Every file in this folder</h2>
+
+<pre class="tree"><code>day1\
+├─ chat.py                              the chatbot           299 lines, stdlib only
+├─ start.bat                            double-click launcher   54 bytes, 5 lines
+├─ FILES.md                             notes for this folder
+├─ Ternary-Bonsai-2.5-27B-Q2_0.gguf     the model              ~7.6 GB
+└─ bin\                                 the engine             28.8 MB, 12 files
+   ├─ llama-server.exe                  launcher                10 KB
+   ├─ llama-server-impl.dll             the server              9.5 MB
+   ├─ llama-common.dll                  shared plumbing         8.4 MB
+   ├─ llama.dll                         model runner            4.1 MB
+   ├─ ggml.dll                          tensor core              77 KB
+   ├─ ggml-base.dll                     tensor core             835 KB
+   ├─ ggml-cpu-alderlake.dll            CPU kernel              1.4 MB
+   ├─ libomp.dll                        OpenMP runtime          836 KB
+   ├─ mtmd.dll                          multimodal, loaded      2.9 MB
+   ├─ LICENSE-LLVM-OpenMP               libomp licence
+   ├─ llama-build.txt                   build tag: b12843
+   └─ server.log                        last run's output — safe to delete</code></pre>
+
+    <h3><code>chat.py</code> — the program</h3>
+    <p>299 lines, standard library only. It does three jobs in order: find the engine and the model, start the engine and wait until it reports healthy, then talk to it over HTTP and print the answer token by token as it arrives. Nothing about the model lives in this file — it is a client, and it would work the same against any llama.cpp server reachable at a URL.</p>
+    <p>Two details are easy to miss. The engine is started with <code>--jinja</code>, so the model's own chat template decides how your message is wrapped; and sampling lives on the <em>server</em> side, so the HTTP request carries only the messages, never temperature or top-p.</p>
+
+    <h3><code>start.bat</code> — the launcher</h3>
+    <p>Five lines: <code>@echo off</code> hides the prompt; <code>cd /d "%~dp0"</code> moves into the folder the file sits in, so a double-click works no matter where the shortcut lives; <code>python chat.py %*</code> runs the program and forwards any flags you passed; <code>echo.</code> adds a blank line; <code>pause</code> keeps the window open after the program ends, so a crash message stays readable instead of vanishing.</p>
+
+    <h3><code>FILES.md</code> — the folder's own notes</h3>
+    <p>The layout, which engine files are required versus deletable, the two downloads, the flags, and the same failure table that appears at the bottom of this page. It travels with the ZIP so the folder still explains itself when opened offline.</p>
+
+    <h3><code>Ternary-Bonsai-2.5-27B-Q2_0.gguf</code> — the model</h3>
+    <p>27 billion parameters at about 7.6 GB. The weights are ternary — each one is −1, 0 or +1 — with a single FP16 scale shared by every 128 weights, which is what the <code>Q2_0</code> packing means. At 16-bit precision the same model would need roughly 54 GB, which is the whole point of the exercise. Only <code>Q2_0</code> runs on stock llama.cpp; <code>PTQ1_0</code> and <code>PQ2_0</code> need PrismML's fork.</p>
+
+    <h3><code>bin\</code> — the engine</h3>
+    <p>Twelve files, 28.8 MB. One of them is the answer to "why is there a 10 KB executable next to a 9.5 MB DLL":</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>File</th><th>Size</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>llama-server.exe</code></td><td>10 KB</td><td>A stub. It immediately forwards into <code>llama-server-impl.dll</code>, so the file you run is almost empty on purpose.</td></tr>
+          <tr><td><code>llama-server-impl.dll</code></td><td>9.5 MB</td><td>The server: the HTTP listener, the <code>/health</code> and <code>/v1/chat/completions</code> routes, request parsing, streaming of tokens back to <code>chat.py</code>.</td></tr>
+          <tr><td><code>llama-common.dll</code></td><td>8.4 MB</td><td>Argument parsing, sampling chain, chat-template handling — the code every llama.cpp tool shares.</td></tr>
+          <tr><td><code>llama.dll</code></td><td>4.1 MB</td><td>The model runner: reads the GGUF, maps its tensors, builds the graph that produces one token at a time.</td></tr>
+          <tr><td><code>ggml.dll</code></td><td>77 KB</td><td>Tensor library entry point and the backend registry — it decides which CPU kernel library gets loaded.</td></tr>
+          <tr><td><code>ggml-base.dll</code></td><td>835 KB</td><td>Core tensor types, memory allocation, threading; used by everything above it.</td></tr>
+          <tr><td><code>ggml-cpu-alderlake.dll</code></td><td>1.4 MB</td><td>The actual arithmetic for this machine: matmuls and quantised dot products for 12th/13th-gen Intel (Alder Lake). The upstream zip ships 14 micro-architecture variants and the engine maps exactly one.</td></tr>
+          <tr><td><code>libomp.dll</code></td><td>836 KB</td><td>The OpenMP runtime the CPU kernel is compiled against. Without it the process dies at start with <code>0xc0000135</code>.</td></tr>
+          <tr><td><code>mtmd.dll</code></td><td>2.9 MB</td><td>Multimodal support. Never used here, but <code>llama-server</code> opens it at startup even for text-only models.</td></tr>
+          <tr><td><code>LICENSE-LLVM-OpenMP</code></td><td>—</td><td>The licence <code>libomp.dll</code> is distributed under; it has to travel with the binary.</td></tr>
+          <tr><td><code>llama-build.txt</code></td><td>7 B</td><td>The build tag the folder was cut from — <code>b12843</code>. That number is how you check whether the engine is new enough.</td></tr>
+          <tr><td><code>server.log</code></td><td>—</td><td>Written on every run: the engine's own stdout and stderr. It is the first place to look when the model fails to load, and it is safe to delete.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">The zip also contains files that were deliberately removed here: <code>ggml-cuda.dll</code> (800 MB, useless with <code>-ngl 0</code>), the RPC backends, the thirteen CPU variants this machine never maps, and the other command-line tools. Removing them is what takes the folder from over 800 MB to 28.8 MB.</p>
+  </section>
+
+  <section id="functions">
+    <h2>What each function does</h2>
+    <p><code>chat.py</code> is nine functions and three constants. Read in the order they run:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Function</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>find_server(bin_dir)</code></td>
+            <td>Looks for <code>llama-server.exe</code> (or <code>llama-server</code>), falls back to the newer unified <code>llama.exe</code> plus the <code>server</code> argument, and returns the command as a list. If neither exists it exits with the path it searched and a pointer to <code>FILES.md</code> — the most common first-run failure.</td>
+          </tr>
+          <tr>
+            <td><code>find_model(model_dir, wanted)</code></td>
+            <td>Returns the model path. An explicit <code>--model</code> is checked and used as given. Otherwise it lists every <code>*.gguf</code> in the folder and prefers a name containing <code>Q2_0</code> but not <code>PQ2_0</code> — deliberately, because the other packings load and then produce nonsense or are rejected outright. No file at all exits with the name it expects.</td>
+          </tr>
+          <tr>
+            <td><code>free_port(start)</code></td>
+            <td>Tries ports <code>start</code> to <code>start+19</code>, binding a throwaway socket to <code>127.0.0.1</code> to test each one, and returns the first free port. This is why a second copy of the program can start while the first still holds 8080.</td>
+          </tr>
+          <tr>
+            <td><code>Server.start()</code></td>
+            <td>Builds the engine command and launches it. Fixed flags: <code>-ngl 0</code> (zero GPU layers — pure CPU), <code>-c ctx</code>, <code>-t threads</code>, <code>-np 1</code> (a single chat slot), <code>--jinja</code> (use the model's own chat template), <code>--host 127.0.0.1</code>, the chosen port, and <code>--repeat-penalty 1.0</code>. Sampling flags come from the <code>INSTRUCT</code> or <code>THINKING</code> dict, and thinking-off adds <code>--reasoning-budget 0</code>. Output goes to <code>bin\server.log</code>; on Windows it is started with <code>CREATE_NO_WINDOW</code> so no extra console appears; <code>atexit</code> registers the stop so the engine does not outlive the chat.</td>
+          </tr>
+          <tr>
+            <td><code>Server.wait_ready(timeout)</code></td>
+            <td>Prints <code>loading model</code> and then a dot every 1.5 seconds while polling <code>/health</code> until it answers 200, up to ten minutes. If the process dies in the meantime it prints the last 25 log lines and exits — so a failed load shows its reason instead of hanging. On timeout it names the log file.</td>
+          </tr>
+          <tr>
+            <td><code>Server.tail(n)</code></td>
+            <td>Returns the last <code>n</code> lines of <code>server.log</code>, or an empty string if the file cannot be read. Only used to explain a crash.</td>
+          </tr>
+          <tr>
+            <td><code>Server.stop()</code></td>
+            <td>Asks the engine to terminate, waits ten seconds for it to leave, and kills it if it has not. Called on exit, on Ctrl-C, and through <code>atexit</code>.</td>
+          </tr>
+          <tr>
+            <td><code>stream_reply(port, messages)</code></td>
+            <td>The conversation itself. Posts the whole message list to <code>/v1/chat/completions</code> with <code>stream: true</code> and <code>max_tokens: 4096</code>, then reads the server-sent events line by line: <code>data:</code> prefixes are parsed as JSON, <code>[DONE]</code> ends the stream, <code>reasoning_content</code> deltas are printed dimmed, <code>content</code> deltas are printed live. It keeps the last <code>timings</code> object the server sends and returns the answer text plus those timings.</td>
+          </tr>
+          <tr>
+            <td><code>main()</code></td>
+            <td>Parses the flags, switches stdout to UTF-8, then either attaches to <code>--url</code> or finds engine, model and port, prints the three-line banner, starts the engine and waits for it. It then runs the prompt loop: <code>/reset</code> clears the message list back to the system prompt, <code>/help</code> lists the commands, <code>/exit</code> or an empty file-end leaves, and anything else is appended as a user message. After each reply it appends the assistant message — so the next turn includes it — and prints the speed from <code>timings['predicted_per_second']</code> as <code>(5.2 tok/s)</code>. Ctrl-C, an error, or exit all land in <code>finally</code>, which stops the engine and prints <code>bye</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The three constants</h3>
+    <ul>
+      <li><code>INSTRUCT</code> — temperature 0.7, top-p 0.80, top-k 20, min-p 0.0, presence penalty 1.5: Bonsai's documented settings for answering directly.</li>
+      <li><code>THINKING</code> — temperature 1.0, top-p 0.95, same top-k and min-p, no presence penalty: the looser set Bonsai asks for when the model is allowed to reason first.</li>
+      <li><code>SYSTEM_PROMPT</code> — <code>"You are a helpful assistant"</code>, and the first message of every conversation, including after <code>/reset</code>.</li>
+    </ul>
+    <p class="small muted">One deliberate override: llama.cpp defaults min-p to 0.05, while Bonsai documents 0 — so <code>start()</code> always passes <code>--min-p</code> explicitly instead of relying on the default.</p>
+
+    <h3>How one message travels</h3>
+    <ol>
+      <li>You type a line. It is appended to <code>messages</code> as <code>{"role": "user", …}</code> and <code>bot&gt;</code> is printed without a newline.</li>
+      <li><code>stream_reply</code> posts the whole list — system prompt, every earlier turn, this line — to the local server.</li>
+      <li>The engine tokenises it, applies the chat template, and generates one token at a time on the CPU, streaming each back as a small JSON event.</li>
+      <li>Each event is printed the moment it arrives; the full text is collected.</li>
+      <li>When the stream ends, the answer is appended as an assistant message and the reported speed is printed.</li>
+      <li>Nothing is written to disk: close the program and the conversation is gone.</li>
+    </ol>
+  </section>
 
   <h2>Run it</h2>
   <ol>
@@ -109,6 +243,7 @@ you&gt;</code></pre>
         <tr><td><code>--model x.gguf</code></td><td>Use a different model file.</td></tr>
         <tr><td><code>--bin DIR</code></td><td>Use a different engine folder. Default <code>./bin</code>.</td></tr>
         <tr><td><code>--url URL</code></td><td>Attach to a server you started yourself instead of launching one.</td></tr>
+        <tr><td><code>--system TEXT</code></td><td>Replace the system prompt the conversation starts with.</td></tr>
       </tbody>
     </table>
   </div>
@@ -119,9 +254,9 @@ you&gt;</code></pre>
       <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
       <tbody>
         <tr><td><code>could not find llama-server.exe in …\day1\bin</code></td><td>The engine zip is still zipped, or it was unpacked into <code>day1\</code> instead of <code>day1\bin\</code>.</td></tr>
-        <tr><td>Exit code <code>0xc0000135</code>, "DLL not found"</td><td>A DLL is missing. <code>mtmd.dll</code> and <code>libomp.dll</code> are the easy ones to lose.</td></tr>
+        <tr><td>Exit code <code>0xc0000135</code>, "DLL not found"</td><td>A DLL went missing. <code>mtmd.dll</code> and <code>libomp.dll</code> are the easy ones to lose.</td></tr>
         <tr><td><code>no backends are loaded</code></td><td>No <code>ggml-cpu-*.dll</code>: the CPU kernel has to sit next to the executable.</td></tr>
-        <tr><td><code>unknown model architecture</code> / <code>unknown quant type</code></td><td>You downloaded <code>PTQ1_0</code> or <code>PQ2_0</code>. Those need PrismML's fork; this lesson uses <code>Q2_0</code>.</td></tr>
+        <tr><td><code>unknown model architecture</code> / <code>unknown quant type</code></td><td>You downloaded <code>PTQ1_0</code> or <code>PQ2_0</code>. Those need PrismML's fork; this day uses <code>Q2_0</code>.</td></tr>
         <tr><td>Loads, then outputs gibberish</td><td>llama.cpp older than b11556. Check with <code>bin\llama-server.exe --version</code>.</td></tr>
         <tr><td>2–5 tokens per second</td><td>Expected: 27B parameters on a CPU. Keep <code>--think</code> off.</td></tr>
         <tr><td>Stops during load</td><td>Not enough free RAM — the weights plus KV cache need about 10 GB.</td></tr>
@@ -145,12 +280,12 @@ you&gt;</code></pre>
   </details>
   <details>
     <summary>The model says it can translate and write code. Can this program do that work?</summary>
-    <p>It can produce the text of those tasks. It cannot act on anything: no memory between runs, no tools, no file access. That distance — describing a capability versus having it — is what lessons 02 onward close.</p>
+    <p>It can produce the text of those tasks. It cannot act on anything: no memory between runs, no tools, no file access. That distance — describing a capability versus having it — is what days 02 onward close.</p>
   </details>
 
   <div class="lesson-nav">
-    <a href="index.html">← All lessons</a>
-    <span class="muted">Next: Lesson 02 — conversation history</span>
+    <a href="index.html">← All days</a>
+    <span class="muted">Next: Day 02 — conversation history</span>
   </div>
 
 </main>
@@ -158,7 +293,7 @@ you&gt;</code></pre>
 <footer class="site">
   <div class="inner">
     <span>Local AI Assistant · tutorial series</span>
-    <span>Lesson 01 · Ternary Bonsai 2.5 · llama.cpp</span>
+    <span>Day 01 · Ternary Bonsai 2.5 · llama.cpp</span>
   </div>
 </footer>
 
