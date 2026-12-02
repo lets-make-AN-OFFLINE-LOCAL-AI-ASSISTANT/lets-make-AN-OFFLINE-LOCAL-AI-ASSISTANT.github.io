@@ -89,6 +89,7 @@ pre.term code .dir{color:var(--blue);font-weight:600}
 .fn p{margin:0 0 .6em;max-width:68ch}
 .fn p:last-child{margin-bottom:0}
 .doc{display:grid;grid-template-columns:220px 1fr;gap:32px;margin-top:8px}
+.doc>*{min-width:0}
 @media (max-width:900px){.doc{grid-template-columns:1fr}.toc{position:static;display:none}}
 .toc{position:sticky;top:72px;align-self:start}
 .toc .title{display:block;color:var(--mute);font-weight:600;font-size:.85rem;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
@@ -100,7 +101,7 @@ pre.term code .dir{color:var(--blue);font-weight:600}
 .lesson-nav{display:flex;justify-content:space-between;gap:12px;padding:28px 0 64px;flex-wrap:wrap;color:var(--mute)}
 .lesson-nav a{color:var(--blue);text-decoration:none;font-weight:600}
 .lesson-nav .next{color:var(--mute)}
-.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap{overflow-x:auto;margin:14px 0;max-width:100%}
 .table-wrap table{min-width:520px}
 .sec h4{color:var(--mute);font-weight:600;font-size:.95rem;margin:14px 0 4px}
 .sec ul,.sec ol{max-width:68ch}
