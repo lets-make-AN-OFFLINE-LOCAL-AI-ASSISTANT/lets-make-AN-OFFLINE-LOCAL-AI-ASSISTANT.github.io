@@ -60,8 +60,7 @@
         </ul>
 
         <ul class="materials">
-          <li><a class="btn" href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-code.zip">Day folder · ZIP 12 MB</a></li>
-          <li><a class="btn" href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-complete.zip">With the film · 476 MB</a></li>
+          <li><a class="btn" href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/daily-folders-of-project/releases/download/day1/day1-code.zip">Day folder · ZIP</a></li>
         </ul>
       </div>
 
@@ -100,7 +99,7 @@
         <h2>Walkthrough</h2>
         <div class="player">
           <video controls preload="metadata" src="media/day-01.mp4">
-            Your browser cannot play this video. <a href="https://github.com/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/lets-make-AN-OFFLINE-LOCAL-AI-ASSISTANT/releases/latest/download/day1-complete.zip">Download it with the ZIP.</a>
+            Your browser cannot play this video. <a href="media/day-01.mp4">Open the file directly.</a>
           </video>
         </div>
         <p class="small muted">2:58, recorded in one take: the folder, the script, the console, and the first answers — including the moment the model talks about itself instead of answering.</p>
@@ -128,7 +127,7 @@
 
 <pre class="term" data-title="day1\"><code><span class="dir">day1\</span>
 ├─ chat.py                          the chatbot            299 lines
-├─ start.bat                        launcher                54 bytes
+├─ launcher.bat                     launcher                54 bytes
 ├─ FILES.md                         folder notes
 ├─ Ternary-Bonsai-2.5-27B-Q2_0.gguf the model               7.67 GB
 └─ <span class="dir">bin\</span>                             the engine              29.4 MB
@@ -149,7 +148,7 @@
         <p>299 lines, standard library only. It does three jobs in order: find the engine and the model, start the engine and wait until it reports healthy, then talk to it over HTTP and print the answer token by token. Nothing about the model lives in this file — it is a client, and it would work unchanged against any llama.cpp server it can reach at a URL.</p>
         <p>Two details are easy to miss. The engine runs with <code>--jinja</code>, so the model's own chat template decides how your message is wrapped. And sampling lives on the <em>server</em> side, so the request carries only the messages — never temperature or top-p.</p>
 
-        <h3><code>start.bat</code></h3>
+        <h3><code>launcher.bat</code></h3>
         <p>Five lines, 54 bytes. <code>@echo off</code> hides the prompt. <code>cd /d "%~dp0"</code> moves into the folder the file sits in, so a double-click works from anywhere. <code>python chat.py %*</code> runs the program and forwards any flags. <code>echo.</code> prints a blank line. <code>pause</code> keeps the window open after the program ends, so a crash message stays readable instead of disappearing with the window.</p>
 
         <h3><code>FILES.md</code></h3>
@@ -259,7 +258,7 @@
         </ol>
 
 <pre class="term" data-title="cmd — inside day1\"><code>:: from inside day1\
-start.bat
+launcher.bat
 
 :: or, the same thing
 python chat.py</code></pre>
